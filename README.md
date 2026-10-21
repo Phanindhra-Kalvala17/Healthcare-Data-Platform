@@ -53,6 +53,29 @@ $env:AWS_PROFILE = "hdp-dev"; python -m scripts.validate_iam_policies
 
 `validate_iam_policies` sends every policy in `infrastructure/terraform/policies/` to IAM Access Analyzer `ValidatePolicy`. It exits non-zero on `ERROR` or `SECURITY_WARNING` findings. The CLI equivalent for one policy is `aws accessanalyzer validate-policy --policy-type IDENTITY_POLICY --policy-document file://policy.json`. In the console, use **IAM → Policies → Create policy → JSON** to see the same findings. Both scripts refuse to talk to MiniStack: `plan_dev.ps1` drops `AWS_ENDPOINT_URL`, and the validator exits if it's set.
 
+## Deploy to GCP
+
+Everything is in [infrastructure/terraform-gcp/main.tf](infrastructure/terraform-gcp/main.tf): a CMEK-encrypted Cloud Storage bucket mounted at `/app/data`, the pipeline as a Cloud Run job, and the dashboard as a Cloud Run service behind IAP (Google sign-in, only for `dashboard_users`). No Python changes are needed. First fill in `project_id` and `dashboard_users` in `environments/dev.tfvars`.
+
+```powershell
+gcloud config set project PROJECT_ID
+cd infrastructure/terraform-gcp
+$IMAGE = "asia-south1-docker.pkg.dev/PROJECT_ID/hdp/hdp:v1"   # immutable tag, bump per build
+terraform init
+terraform apply -var-file=environments/dev.tfvars -var image=$IMAGE -target=google_artifact_registry_repository.hdp -target=google_secret_manager_secret.pseudonymization_key
+
+cd ../..
+gcloud builds submit --tag $IMAGE .     # follows .gitignore: .env, .venv and data/ are not uploaded
+python -c "import secrets;print(secrets.token_hex(32),end='')" | gcloud secrets versions add hdp-dev-pseudonymization-key --data-file=-
+
+cd infrastructure/terraform-gcp
+terraform apply -var-file=environments/dev.tfvars -var image=$IMAGE
+gcloud run jobs execute hdp-dev-pipeline --region asia-south1 --wait
+terraform output dashboard_url          # open it and sign in with an allowed account
+```
+
+The key is in Secret Manager only (not in the image, Git or Terraform state), and only the pipeline can read it. The dashboard can only read the bucket. Data-access audit logs record every file and key read.
+
 ## Data layout (`data/`, gitignored)
 
 | Path | Contents |
@@ -79,7 +102,7 @@ $env:AWS_PROFILE = "hdp-dev"; python -m scripts.validate_iam_policies
 **Phase 1 (local MVP): implemented and tested.** Synthetic generator, idempotent Bronze ingestion, Silver validation/normalization/dedupe/quarantine, Gold pseudonymized features and cohort, orchestration with retries, run records and alerts, Streamlit dashboard, Docker.
 
 **Not yet built:**
-- **Phase 2:** Terraform (S3, KMS, Glue, Lambda, Step Functions, IAM, CloudTrail, CloudWatch, SNS), dev/staging/prod configs, CI/CD.
+- **Phase 2:** Terraform (S3, KMS, Glue, Lambda, Step Functions, IAM, CloudTrail, CloudWatch, SNS), dev/staging/prod configs, CI/CD. A GCP alternative (Cloud Run, Cloud Storage, KMS, IAP) is in [Deploy to GCP](#deploy-to-gcp).
 - **Phase 3:** ML baseline (diabetes risk) with patient-level split, MLflow tracking, calibration and bias checks, predictions stored separately, model metrics in the dashboard.
 - **Phase 4:** PySpark/Glue, Iceberg incremental MERGE, streaming (Kinesis), FHIR API connector, lineage, threat model, cost estimates, load tests.
 
