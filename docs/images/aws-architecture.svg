@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1010" viewBox="0 0 1400 1010">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#545B64"/></marker><marker id="arrP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9AA0A6"/></marker></defs>
+<rect width="1400" height="1010" fill="#ffffff"/>
+<path d="M113,160 L187,160" fill="none" stroke="#545B64" stroke-width="1.8" marker-end="url(#arr)"/>
+<path d="M243,160 L300,160" fill="none" stroke="#545B64" stroke-width="1.8" marker-end="url(#arr)"/>
+<path d="M505,180 L525,180" fill="none" stroke="#545B64" stroke-width="1.8" marker-end="url(#arr)"/>
+<path d="M720,180 L740,180" fill="none" stroke="#545B64" stroke-width="1.8" marker-end="url(#arr)"/>
+<path d="M940,160 L982,160" fill="none" stroke="#545B64" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#arrP)"/>
+<path d="M1038,160 L1117,160" fill="none" stroke="#545B64" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#arrP)"/>
+<path d="M1173,160 L1225,160" fill="none" stroke="#545B64" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#arrP)"/>
+<path d="M1145,228 L1145,300" fill="none" stroke="#545B64" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#arrP)"/>
+<path d="M840,386 L882,386" fill="none" stroke="#545B64" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#arrP)"/>
+<path d="M928,386 L1017,386" fill="none" stroke="#545B64" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#arrP)"/>
+<path d="M545,412 L545,474" fill="none" stroke="#545B64" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#arrP)"/>
+<path d="M190,590 L250,640" fill="none" stroke="#545B64" stroke-width="1.8" marker-end="url(#arr)"/>
+<path d="M310,618 L375,523" fill="none" stroke="#545B64" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#arrP)"/>
+<path d="M399,523 L465,618" fill="none" stroke="#545B64" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#arrP)"/>
+<path d="M470,618 L533,523" fill="none" stroke="#545B64" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#arrP)"/>
+<path d="M557,523 L625,618" fill="none" stroke="#545B64" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#arrP)"/>
+<path d="M545,562 L545,750 L570,750" fill="none" stroke="#545B64" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#arrP)"/>
+<path d="M640,618 L758,523" fill="none" stroke="#545B64" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#arrP)"/>
+<path d="M782,523 L915,618" fill="none" stroke="#545B64" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#arrP)"/>
+<path d="M980,636 L1030,505" fill="none" stroke="#545B64" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#arrP)"/>
+<path d="M980,650 L1030,605" fill="none" stroke="#545B64" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#arrP)"/>
+<path d="M1187,640 L1187,670" fill="none" stroke="#545B64" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#arrP)"/>
+<text x="30" y="38" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="22" font-weight="bold" fill="#232F3E" text-anchor="start" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">Healthcare Data Platform — AWS architecture &amp; CI/CD</text>
+<text x="30" y="60" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="13" font-weight="normal" fill="#545B64" text-anchor="start" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">Synthetic EHR, hospital and lab data → Bronze / Silver / Gold data lake → pseudonymized analytics. Solid = built &amp; tested · dashed = planned (Phase 2).</text>
+<rect x="20" y="80" width="1360" height="180" fill="none" stroke="#232F3E" stroke-width="1.6"/>
+<rect x="20" y="80" width="22" height="22" fill="#232F3E"/>
+<text x="50" y="96" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="13" font-weight="bold" fill="#232F3E" text-anchor="start" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">CI/CD</text>
+<rect x="59.0" y="134.0" width="52" height="52" rx="7" fill="#232F3E"/>
+<text x="85" y="165" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">Dev</text>
+<text x="85" y="202" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="12" font-weight="normal" fill="#232F3E" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">Developer</text>
+<text x="85" y="217" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="12" font-weight="normal" fill="#232F3E" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">git push / PR</text>
+<rect x="189.0" y="134.0" width="52" height="52" rx="7" fill="#24292F"/>
+<text x="215" y="165" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">Git</text>
+<text x="215" y="202" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="12" font-weight="normal" fill="#232F3E" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">GitHub repo</text>
+<text x="215" y="217" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="12" font-weight="normal" fill="#232F3E" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">main + feature branches</text>
+<rect x="300" y="105" width="640" height="140" fill="none" stroke="#2088FF" stroke-width="1.6"/>
+<rect x="300" y="105" width="22" height="22" fill="#2088FF"/>
+<text x="330" y="121" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="12" font-weight="bold" fill="#2088FF" text-anchor="start" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">GitHub Actions CI · .github/workflows/ci.yml · every push &amp; PR</text>
+<rect x="320" y="140" width="185" height="80" rx="6" fill="#fff" stroke="#2088FF" stroke-width="1.8"/>
+<text x="412.5" y="162" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="13" font-weight="bold" fill="#2088FF" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">pytest</text>
+<text x="412.5" y="179" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="11" font-weight="normal" fill="#545B64" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">19 unit tests: pipeline,</text>
+<text x="412.5" y="192" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="11" font-weight="normal" fill="#545B64" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">silver, gold, IAM, dashboard</text>
+<rect x="525" y="140" width="195" height="80" rx="6" fill="#fff" stroke="#2088FF" stroke-width="1.8"/>
+<text x="622.5" y="162" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="13" font-weight="bold" fill="#2088FF" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">Terraform</text>
+<text x="622.5" y="179" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="11" font-weight="normal" fill="#545B64" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">fmt -check + validate</text>
+<text x="622.5" y="192" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="11" font-weight="normal" fill="#545B64" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">(AWS and GCP stacks)</text>
+<rect x="740" y="140" width="180" height="80" rx="6" fill="#fff" stroke="#2088FF" stroke-width="1.8"/>
+<text x="830.0" y="162" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="13" font-weight="bold" fill="#2088FF" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">Docker build</text>
+<text x="830.0" y="179" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="11" font-weight="normal" fill="#545B64" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">python:3.13-slim image,</text>
+<text x="830.0" y="192" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="11" font-weight="normal" fill="#545B64" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">non-root user</text>
+<rect x="984.0" y="134.0" width="52" height="52" rx="7" fill="#fff" stroke="#ED7100" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="1010" y="165" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="14" font-weight="bold" fill="#ED7100" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">ECR</text>
+<text x="1010" y="202" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="12" font-weight="normal" fill="#232F3E" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">Amazon ECR</text>
+<text x="1010" y="217" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="12" font-weight="normal" fill="#232F3E" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">versioned image</text>
+<rect x="1119.0" y="134.0" width="52" height="52" rx="7" fill="#fff" stroke="#E7157B" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="1145" y="165" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="14" font-weight="bold" fill="#E7157B" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">IaC</text>
+<text x="1145" y="202" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="12" font-weight="normal" fill="#232F3E" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">terraform apply</text>
+<text x="1145" y="217" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="12" font-weight="normal" fill="#232F3E" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">GitHub OIDC role</text>
+<rect x="1225" y="120" width="140" height="80" rx="6" fill="#fff" stroke="#545B64" stroke-width="1.8" stroke-dasharray="5 4"/>
+<text x="1295.0" y="142" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="13" font-weight="bold" fill="#545B64" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">dev → prod</text>
+<text x="1295.0" y="159" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="11" font-weight="normal" fill="#545B64" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">manual approval</text>
+<text x="1295.0" y="172" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="11" font-weight="normal" fill="#545B64" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">gate before prod</text>
+<text x="1180" y="280" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="11" font-weight="normal" fill="#545B64" text-anchor="middle" font-style="italic" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">deploys</text>
+<rect x="20" y="420" width="170" height="300" fill="none" stroke="#545B64" stroke-width="1.6"/>
+<rect x="20" y="420" width="22" height="22" fill="#545B64"/>
+<text x="50" y="436" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="13" font-weight="bold" fill="#545B64" text-anchor="start" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">Source systems</text>
+<rect x="35" y="460" width="140" height="60" rx="6" fill="#fff" stroke="#545B64" stroke-width="1.8"/>
+<text x="105.0" y="482" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="13" font-weight="bold" fill="#545B64" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">EHR</text>
+<text x="105.0" y="499" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="11" font-weight="normal" fill="#545B64" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">patients.csv</text>
+<rect x="35" y="545" width="140" height="60" rx="6" fill="#fff" stroke="#545B64" stroke-width="1.8"/>
+<text x="105.0" y="567" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="13" font-weight="bold" fill="#545B64" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">HMS</text>
+<text x="105.0" y="584" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="11" font-weight="normal" fill="#545B64" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">encounters.json</text>
+<rect x="35" y="630" width="140" height="60" rx="6" fill="#fff" stroke="#545B64" stroke-width="1.8"/>
+<text x="105.0" y="652" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="13" font-weight="bold" fill="#545B64" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">LIS (lab)</text>
+<text x="105.0" y="669" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="11" font-weight="normal" fill="#545B64" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">observations.csv</text>
+<rect x="205" y="290" width="1175" height="650" fill="none" stroke="#232F3E" stroke-width="1.6"/>
+<rect x="205" y="290" width="22" height="22" fill="#232F3E"/>
+<text x="235" y="306" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="13" font-weight="bold" fill="#232F3E" text-anchor="start" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">AWS Cloud</text>
+<rect x="220" y="322" width="1145" height="605" fill="none" stroke="#147EBA" stroke-width="1.6" stroke-dasharray="7 5"/>
+<rect x="220" y="322" width="22" height="22" fill="#147EBA"/>
+<text x="250" y="338" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="13" font-weight="bold" fill="#147EBA" text-anchor="start" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">Region ap-south-1 (Mumbai) · dev account</text>
+<rect x="240" y="360" width="600" height="52" rx="6" fill="#fff" stroke="#E7157B" stroke-width="1.8" stroke-dasharray="5 4"/>
+<text x="540.0" y="382" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="13" font-weight="bold" fill="#E7157B" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">AWS Step Functions — pipeline orchestration</text>
+<text x="540.0" y="399" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="11" font-weight="normal" fill="#545B64" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">ingest → silver → gold with Retry / Catch (today: orchestration/pipeline.py)</text>
+<rect x="882.0" y="363.0" width="46" height="46" rx="7" fill="#fff" stroke="#E7157B" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="905" y="391" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="14" font-weight="bold" fill="#E7157B" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">CW</text>
+<text x="905" y="425" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="11" font-weight="normal" fill="#232F3E" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">CloudWatch</text>
+<text x="905" y="438" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="11" font-weight="normal" fill="#232F3E" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">metrics + alarms</text>
+<rect x="1017.0" y="363.0" width="46" height="46" rx="7" fill="#fff" stroke="#E7157B" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="1040" y="391" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="14" font-weight="bold" fill="#E7157B" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">SNS</text>
+<text x="1040" y="425" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="11" font-weight="normal" fill="#232F3E" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">SNS</text>
+<text x="1040" y="438" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="11" font-weight="normal" fill="#232F3E" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">failure / quality alerts</text>
+<rect x="363.0" y="474.0" width="48" height="48" rx="7" fill="#fff" stroke="#ED7100" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="387" y="503" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="14" font-weight="bold" fill="#ED7100" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">λ</text>
+<text x="417" y="495" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="11" font-weight="normal" fill="#232F3E" text-anchor="start" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">Lambda</text>
+<text x="417" y="508" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="11" font-weight="normal" fill="#232F3E" text-anchor="start" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">ingest (Bronze)</text>
+<rect x="521.0" y="474.0" width="48" height="48" rx="7" fill="#fff" stroke="#8C4FFF" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="545" y="503" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="12" font-weight="bold" fill="#8C4FFF" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">Glue</text>
+<text x="575" y="495" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="11" font-weight="normal" fill="#232F3E" text-anchor="start" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">Glue job</text>
+<text x="575" y="508" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="11" font-weight="normal" fill="#232F3E" text-anchor="start" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">validate + dedupe</text>
+<rect x="746.0" y="474.0" width="48" height="48" rx="7" fill="#fff" stroke="#8C4FFF" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="770" y="503" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="12" font-weight="bold" fill="#8C4FFF" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">Glue</text>
+<text x="800" y="495" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="11" font-weight="normal" fill="#232F3E" text-anchor="start" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">Glue job</text>
+<text x="800" y="508" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="11" font-weight="normal" fill="#232F3E" text-anchor="start" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">HMAC pseudonymize</text>
+<rect x="235" y="568" width="760" height="232" fill="none" stroke="#7AA116" stroke-width="1.6"/>
+<rect x="235" y="568" width="22" height="22" fill="#7AA116"/>
+<text x="265" y="584" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="12" font-weight="bold" fill="#7AA116" text-anchor="start" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">Amazon S3 data lake · SSE-KMS · versioned · Block Public Access · TLS-only</text>
+<rect x="250" y="618" width="120" height="56" rx="6" fill="#fff" stroke="#7AA116" stroke-width="1.8"/>
+<text x="310.0" y="640" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="13" font-weight="bold" fill="#7AA116" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">landing/</text>
+<text x="310.0" y="657" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="11" font-weight="normal" fill="#545B64" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">raw source files</text>
+<rect x="410" y="618" width="120" height="56" rx="6" fill="#fff" stroke="#7AA116" stroke-width="1.8"/>
+<text x="470.0" y="640" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="13" font-weight="bold" fill="#7AA116" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">bronze/</text>
+<text x="470.0" y="657" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="11" font-weight="normal" fill="#545B64" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">raw strings + lineage</text>
+<rect x="570" y="618" width="120" height="56" rx="6" fill="#fff" stroke="#7AA116" stroke-width="1.8"/>
+<text x="630.0" y="640" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="13" font-weight="bold" fill="#7AA116" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">silver/</text>
+<text x="630.0" y="657" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="11" font-weight="normal" fill="#545B64" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">typed, deduped</text>
+<rect x="570" y="722" width="120" height="56" rx="6" fill="#fff" stroke="#DD344C" stroke-width="1.8"/>
+<text x="630.0" y="744" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="13" font-weight="bold" fill="#DD344C" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">quarantine/</text>
+<text x="630.0" y="761" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="11" font-weight="normal" fill="#545B64" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">rejects + reason</text>
+<rect x="860" y="618" width="120" height="56" rx="6" fill="#fff" stroke="#7AA116" stroke-width="1.8"/>
+<text x="920.0" y="640" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="13" font-weight="bold" fill="#7AA116" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">gold/</text>
+<text x="920.0" y="657" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="11" font-weight="normal" fill="#545B64" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">no direct identifiers</text>
+<rect x="1030" y="470" width="315" height="70" rx="6" fill="#fff" stroke="#8C4FFF" stroke-width="1.8" stroke-dasharray="5 4"/>
+<text x="1187.5" y="492" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="13" font-weight="bold" fill="#8C4FFF" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">Athena + Glue Data Catalog</text>
+<text x="1187.5" y="509" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="11" font-weight="normal" fill="#545B64" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">SQL over gold/ (tested locally</text>
+<text x="1187.5" y="522" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="11" font-weight="normal" fill="#545B64" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">with MiniStack emulator)</text>
+<rect x="1030" y="570" width="315" height="70" rx="6" fill="#fff" stroke="#ED7100" stroke-width="1.8" stroke-dasharray="5 4"/>
+<text x="1187.5" y="592" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="13" font-weight="bold" fill="#ED7100" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">Dashboard — Streamlit on ECS Fargate</text>
+<text x="1187.5" y="609" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="11" font-weight="normal" fill="#545B64" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">behind auth; aggregates only,</text>
+<text x="1187.5" y="622" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="11" font-weight="normal" fill="#545B64" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">cells &lt; 5 suppressed</text>
+<rect x="1030" y="670" width="315" height="60" rx="6" fill="#fff" stroke="#545B64" stroke-width="1.8"/>
+<text x="1187.5" y="692" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="13" font-weight="bold" fill="#545B64" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">Analysts / data scientists</text>
+<text x="1187.5" y="709" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="11" font-weight="normal" fill="#545B64" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">read pseudonymized gold only</text>
+<rect x="235" y="815" width="1110" height="100" fill="none" stroke="#DD344C" stroke-width="1.6"/>
+<rect x="235" y="815" width="22" height="22" fill="#DD344C"/>
+<text x="265" y="831" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="12" font-weight="bold" fill="#DD344C" text-anchor="start" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">Security &amp; compliance controls</text>
+<rect x="230.0" y="848.0" width="40" height="40" rx="7" fill="#DD344C"/>
+<text x="250" y="873" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">KMS</text>
+<text x="278" y="864" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="11" font-weight="normal" fill="#232F3E" text-anchor="start" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">KMS key</text>
+<text x="278" y="878" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="11" font-weight="normal" fill="#232F3E" text-anchor="start" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">auto-rotation</text>
+<rect x="400.0" y="848.0" width="40" height="40" rx="7" fill="#DD344C"/>
+<text x="420" y="873" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">IAM</text>
+<text x="448" y="864" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="11" font-weight="normal" fill="#232F3E" text-anchor="start" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">Pipeline IAM role</text>
+<text x="448" y="878" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="11" font-weight="normal" fill="#232F3E" text-anchor="start" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">least privilege</text>
+<rect x="570.0" y="848.0" width="40" height="40" rx="7" fill="#DD344C"/>
+<text x="590" y="873" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">S3</text>
+<text x="618" y="864" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="11" font-weight="normal" fill="#232F3E" text-anchor="start" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">Bucket policy</text>
+<text x="618" y="878" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="11" font-weight="normal" fill="#232F3E" text-anchor="start" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">deny non-TLS</text>
+<rect x="740.0" y="848.0" width="40" height="40" rx="7" fill="#DD344C"/>
+<text x="760" y="873" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">IAM</text>
+<text x="788" y="864" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="11" font-weight="normal" fill="#232F3E" text-anchor="start" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">Access Analyzer</text>
+<text x="788" y="878" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="11" font-weight="normal" fill="#232F3E" text-anchor="start" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">policy validation</text>
+<rect x="910.0" y="848.0" width="40" height="40" rx="7" fill="#fff" stroke="#DD344C" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="930" y="873" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="14" font-weight="bold" fill="#DD344C" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">SM</text>
+<text x="958" y="864" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="11" font-weight="normal" fill="#232F3E" text-anchor="start" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">Secrets Manager</text>
+<text x="958" y="878" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="11" font-weight="normal" fill="#232F3E" text-anchor="start" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">HMAC pseudonym key</text>
+<rect x="1080.0" y="848.0" width="40" height="40" rx="7" fill="#fff" stroke="#DD344C" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="1100" y="873" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="14" font-weight="bold" fill="#DD344C" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">CT</text>
+<text x="1128" y="864" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="11" font-weight="normal" fill="#232F3E" text-anchor="start" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">CloudTrail</text>
+<text x="1128" y="878" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="11" font-weight="normal" fill="#232F3E" text-anchor="start" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">data-access audit</text>
+<rect x="20" y="955" width="1360" height="42" fill="#F2F3F3" stroke="#D5DBDB"/>
+<rect x="40" y="966" width="22" height="22" rx="4" fill="#7AA116"/>
+<text x="72" y="982" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="12" font-weight="normal" fill="#232F3E" text-anchor="start" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">Built (Terraform + tests in repo)</text>
+<rect x="300" y="966" width="22" height="22" rx="4" fill="#fff" stroke="#545B64" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="332" y="982" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="12" font-weight="normal" fill="#232F3E" text-anchor="start" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">Planned (Phase 2)</text>
+<line x1="480" y1="977" x2="530" y2="977" stroke="#545B64" stroke-width="1.8" marker-end="url(#arr)"/>
+<text x="540" y="982" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="12" font-weight="normal" fill="#232F3E" text-anchor="start" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">data flow</text>
+<text x="640" y="982" font-family="'Amazon Ember',Arial,Helvetica,sans-serif" font-size="11" font-weight="normal" fill="#545B64" text-anchor="start" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">Colours: green storage · orange compute · purple analytics · pink integration · red security. Same code also deploys to GCP (Cloud Run + IAP).</text>
+</svg>
