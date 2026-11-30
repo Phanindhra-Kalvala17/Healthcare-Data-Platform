@@ -269,7 +269,7 @@ If a step hits a file-system hiccup (an `OSError`, like a locked file), the chef
 1. You run `streamlit run dashboard/app.py` and open http://localhost:8501.
 2. The page reads **every** run record in `data/runs/`, takes the latest, and shows its status, total records in/valid/rejected, and **data freshness** (hours since the last *successful* run).
 3. It pulls the Silver quality results from inside the latest run record (not from Silver itself) and draws the quality table, rejection-reason chart and missing-fields table.
-4. It reads `gold/cohort_summary.parquet` and shows it.
+4. It reads `gold/cohort_summary/data.parquet` and shows it.
 5. It shows run history and the 10 most recent alerts.
 
 There are no buttons that change anything. The dashboard is strictly read-only, and in Docker and on Google Cloud the data folder is even mounted read-only, so it *couldn't* change anything if it tried.

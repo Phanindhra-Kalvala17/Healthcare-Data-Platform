@@ -30,6 +30,16 @@
       ]
     },
     {
+      "Sid": "RunRecordsReportsAlerts",
+      "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:PutObject"],
+      "Resource": [
+        "${bucket_arn}/runs/*",
+        "${bucket_arn}/reports/*",
+        "${bucket_arn}/alerts.jsonl"
+      ]
+    },
+    {
       "Sid": "UseLakeKey",
       "Effect": "Allow",
       "Action": ["kms:Decrypt", "kms:GenerateDataKey"],

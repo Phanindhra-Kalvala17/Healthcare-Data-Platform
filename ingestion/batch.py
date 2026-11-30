@@ -1,60 +1,60 @@
 """Bronze: land source files as-is (all values kept as raw strings) plus lineage columns.
 
 Idempotent: a file whose content hash is already in the manifest is skipped, so re-running is safe.
+Works on a local folder or an S3 prefix (config/storage.py).
 """
 import hashlib
+import io
 import json
 import logging
-import os
-from pathlib import Path
 
 import pandas as pd
 
+from config.storage import open_store, read_json, read_parquet, write_json, write_parquet
 from healthcare_models.schemas import SOURCE_FILES
 
 log = logging.getLogger(__name__)
 
 READERS = {
-    ".csv": lambda p: pd.read_csv(p, dtype=str, keep_default_na=False),
-    ".json": lambda p: pd.DataFrame(json.loads(p.read_text())),
-    ".parquet": pd.read_parquet,
+    ".csv": lambda b: pd.read_csv(io.BytesIO(b), dtype=str, keep_default_na=False),
+    ".json": lambda b: pd.DataFrame(json.loads(b)),
+    ".parquet": lambda b: pd.read_parquet(io.BytesIO(b)),
 }
-
-
-def write_parquet(df: pd.DataFrame, target: Path) -> None:
-    """Write via temp file + rename so a crash never leaves a half-written file behind."""
-    target.parent.mkdir(parents=True, exist_ok=True)
-    tmp = target.with_name(target.name + ".tmp")
-    df.to_parquet(tmp, index=False)
-    os.replace(tmp, target)
+MANIFEST = "bronze/_manifest.json"
 
 
 def read_bronze(data_dir, table: str) -> pd.DataFrame:
-    files = sorted((Path(data_dir) / "bronze" / table).glob("*.parquet"))
-    return pd.concat([pd.read_parquet(f) for f in files], ignore_index=True) if files else pd.DataFrame()
+    store = open_store(data_dir)
+    files = store.list(f"bronze/{table}/", ".parquet")
+    return pd.concat([read_parquet(store, k) for k in files], ignore_index=True) if files else pd.DataFrame()
+
+
+def _source_files(landing, table: str) -> list[str]:
+    stem = SOURCE_FILES[table].rsplit(".", 1)[0]
+    return [k for k in landing.list() if k.rsplit("/", 1)[-1].rsplit(".", 1)[0] == stem
+            and "." + k.rsplit(".", 1)[-1] in READERS]
 
 
 def ingest(landing_dir, data_dir, source_system: str = "synthetic") -> dict[str, int]:
-    landing_dir, data_dir = Path(landing_dir), Path(data_dir)
-    manifest_path = data_dir / "bronze" / "_manifest.json"
-    manifest = json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
+    landing, store = open_store(landing_dir), open_store(data_dir)
+    manifest = read_json(store, MANIFEST, {})
     new_rows = {table: 0 for table in SOURCE_FILES}
 
-    for table, filename in SOURCE_FILES.items():
-        stem = Path(filename).stem
-        for path in sorted(p for p in landing_dir.rglob(f"{stem}.*") if p.suffix in READERS):
-            digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    for table in SOURCE_FILES:
+        for key in _source_files(landing, table):
+            raw = landing.read_bytes(key)
+            digest = hashlib.sha256(raw).hexdigest()
             if digest in manifest:
-                log.info("skip already ingested file", extra={"ctx": {"file": str(path), "table": table}})
+                log.info("skip already ingested file", extra={"ctx": {"file": key, "table": table}})
                 continue
-            df = READERS[path.suffix](path)
-            df["_source_file"] = str(path.relative_to(landing_dir))
+            df = READERS["." + key.rsplit(".", 1)[-1]](raw)
+            df["_source_file"] = key
             df["_source_system"] = source_system
             df["_batch_id"] = digest[:16]
             df["_ingested_at"] = pd.Timestamp.now(tz="UTC")
-            write_parquet(df, data_dir / "bronze" / table / f"{digest[:16]}.parquet")
-            manifest[digest] = {"table": table, "file": str(path), "rows": len(df), "ingested_at": str(df["_ingested_at"].iloc[0])}
-            manifest_path.write_text(json.dumps(manifest, indent=1))
+            write_parquet(df, store, f"bronze/{table}/{digest[:16]}.parquet")
+            manifest[digest] = {"table": table, "file": key, "rows": len(df), "ingested_at": str(df["_ingested_at"].iloc[0])}
+            write_json(store, MANIFEST, manifest)
             new_rows[table] += len(df)
-            log.info("ingested file", extra={"ctx": {"file": str(path), "table": table, "rows": len(df)}})
+            log.info("ingested file", extra={"ctx": {"file": key, "table": table, "rows": len(df)}})
     return new_rows

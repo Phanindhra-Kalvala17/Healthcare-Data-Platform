@@ -55,15 +55,30 @@ flowchart LR
 Every Silver row carries provenance (`_source_file`, `_source_system`, `_batch_id`, `_ingested_at`).
 Not yet modeled: procedures, medications, allergies, providers, facilities (only `facility_id` is carried).
 
-## Path to AWS (Phases 2–4, not implemented)
+## AWS deployment (Phase 2, implemented)
 
-| Local | AWS |
+The same modules run on AWS. Only storage, configuration and the entry point change:
+
+| Local | AWS | Code |
+|---|---|---|
+| `data/` folders | One S3 bucket with the same prefixes, SSE-KMS, versioned, TLS-only | `config/storage.py` (`HDP_DATA_DIR=s3://...`) |
+| `python -m orchestration.pipeline` | Lambda container image, triggered by EventBridge (`landing/*/_SUCCESS` + daily schedule), reserved concurrency 1 | `orchestration/lambda_handler.py`, `Dockerfile.lambda` |
+| `HDP_PSEUDONYMIZATION_KEY` in `.env` | Secrets Manager (`HDP_PSEUDONYMIZATION_KEY_SECRET_ID`) | `config/settings.py` |
+| `.env` tunables | SSM Parameter Store under `HDP_SSM_PREFIX` | `config/settings.py` |
+| `alerts.jsonl` | `alerts.jsonl` in S3 + SNS topic + CloudWatch alarm on Lambda errors | `orchestration/pipeline.py` |
+| `runs/*.json` | Same JSON in `runs/` on S3 | |
+| Dashboard on localhost | Same dashboard reading S3 with the analyst's SSO role (`analyst-read` policy) | `dashboard/app.py` |
+| — | Athena workgroup + Glue catalog over `gold/` only; CloudTrail S3 data events | `infrastructure/terraform/` |
+
+**PHI-safe errors.** Exception text from pandas or parsers may quote cell values. `config/errors.describe` keeps only the exception type, unless the error is a `SafeError` raised by this code with a known-safe message. Run records, alerts, logs and the Lambda error response all go through it.
+
+**Why Lambda and not Glue (yet).** At the current volume a run is seconds of pandas. Lambda runs the existing code unchanged, costs nothing at rest and needs no VPC. Move to Glue PySpark (Phase 4) when Silver no longer fits in 10 GB of memory or 15 minutes; the per-table `clean_*` functions are already plain DataFrame functions, so they can be ported.
+
+## Later phases (not implemented)
+
+| Now | Later |
 |---|---|
-| `data/landing`, `bronze`, `silver`, `gold` | S3 buckets/prefixes, SSE-KMS, Block Public Access, Iceberg tables |
-| `ingestion/batch.py` | S3 event → Lambda (small files) / Glue job |
-| `processing/*.py` (pandas) | Glue PySpark jobs, same rules ported |
-| `orchestration/pipeline.py` | Step Functions state machine with Retry/Catch |
-| `alerts.jsonl` | SNS topic + CloudWatch alarms |
-| `runs/*.json` | CloudWatch metrics + DynamoDB/S3 run log |
-| `HDP_PSEUDONYMIZATION_KEY` env | Secrets Manager |
-| dashboard | Streamlit on ECS behind auth, or QuickSight over Athena |
+| Silver full rebuild in pandas | Glue PySpark jobs with Iceberg incremental MERGE |
+| Single Lambda run | Step Functions state machine if steps need different compute |
+| Batch files | Kinesis streaming, FHIR API connector |
+| Dashboard run locally | Streamlit on ECS Fargate behind ALB + Cognito, or QuickSight over Athena |

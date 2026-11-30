@@ -1,0 +1,16 @@
+# Pipeline image for AWS Lambda. Build for x86_64 (the function's architecture in Terraform):
+#   docker build --platform linux/amd64 --provenance=false -f Dockerfile.lambda -t hdp-pipeline .
+FROM public.ecr.aws/lambda/python:3.13
+
+COPY requirements-pipeline.txt .
+RUN pip install --no-cache-dir -r requirements-pipeline.txt
+
+# Code only: no .env, data/, tests or infrastructure in the image (see also .dockerignore)
+COPY config/ ${LAMBDA_TASK_ROOT}/config/
+COPY healthcare_models/ ${LAMBDA_TASK_ROOT}/healthcare_models/
+COPY ingestion/ ${LAMBDA_TASK_ROOT}/ingestion/
+COPY processing/ ${LAMBDA_TASK_ROOT}/processing/
+COPY data_quality/ ${LAMBDA_TASK_ROOT}/data_quality/
+COPY orchestration/ ${LAMBDA_TASK_ROOT}/orchestration/
+
+CMD ["orchestration.lambda_handler.handler"]

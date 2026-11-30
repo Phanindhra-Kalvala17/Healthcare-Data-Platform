@@ -1,13 +1,13 @@
 """Silver: validate, normalize and deduplicate Bronze data. Invalid rows go to quarantine with a reason."""
-import json
 import logging
-from pathlib import Path
 
 import pandas as pd
 
 from data_quality.checks import latest_per_key, missing, split_valid, table_report
 from healthcare_models.schemas import OBSERVATION_CODES, REQUIRED, SEX_MAP, UNIT_CONVERSIONS
-from ingestion.batch import read_bronze, write_parquet
+from config.errors import DataError
+from config.storage import open_store, write_json, write_parquet
+from ingestion.batch import read_bronze
 
 log = logging.getLogger(__name__)
 
@@ -78,10 +78,10 @@ def clean_observations(df: pd.DataFrame, patient_ids: pd.Series):
 
 def build(data_dir) -> dict[str, dict]:
     # shortcut: full rebuild from all Bronze files each run; move to incremental MERGE (Iceberg) in Phase 4
-    data_dir = Path(data_dir)
-    raw = {t: read_bronze(data_dir, t) for t in REQUIRED}
+    store = open_store(data_dir)
+    raw = {t: read_bronze(store, t) for t in REQUIRED}
     if any(df.empty for df in raw.values()):
-        raise ValueError(f"Bronze is missing data for: {[t for t, df in raw.items() if df.empty]}")
+        raise DataError(f"Bronze is missing data for: {[t for t, df in raw.items() if df.empty]}")
 
     patients, rej_p, dup_p = clean_patients(raw["patients"])
     encounters, diagnoses, rej_e, dup_e = clean_encounters(raw["encounters"], patients["patient_id"])
@@ -89,17 +89,15 @@ def build(data_dir) -> dict[str, dict]:
 
     outputs = {"patients": patients, "encounters": encounters, "diagnoses": diagnoses, "observations": observations}
     for table, df in outputs.items():
-        write_parquet(df, data_dir / "silver" / f"{table}.parquet")
+        write_parquet(df, store, f"silver/{table}.parquet")
 
     reports = {}
     for table, valid, rejected, dups in [("patients", patients, rej_p, dup_p),
                                          ("encounters", encounters, rej_e, dup_e),
                                          ("observations", observations, rej_o, dup_o)]:
-        write_parquet(rejected, data_dir / "quarantine" / f"{table}.parquet")
+        write_parquet(rejected, store, f"quarantine/{table}.parquet")
         reports[table] = table_report(table, raw[table], valid, rejected, dups, REQUIRED[table])
         log.info("silver table built", extra={"ctx": reports[table]})
 
-    report_dir = data_dir / "reports"
-    report_dir.mkdir(parents=True, exist_ok=True)
-    (report_dir / "quality_latest.json").write_text(json.dumps(reports, indent=1))
+    write_json(store, "reports/quality_latest.json", reports)
     return reports

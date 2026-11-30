@@ -99,3 +99,28 @@ def test_unset_endpoint_targets_real_aws(monkeypatch):
     monkeypatch.delenv("AWS_ENDPOINT_URL", raising=False)
     monkeypatch.setenv("AWS_DEFAULT_REGION", "us-east-1")
     assert aws.client("s3").meta.endpoint_url == "https://s3.amazonaws.com"
+
+
+def test_full_pipeline_on_s3(local_endpoint, tmp_path, monkeypatch):
+    """The same pipeline code, with HDP_DATA_DIR=s3://..., against MiniStack S3."""
+    from config.storage import open_store, read_parquet
+    from ingestion.sources import synthetic
+    from orchestration import pipeline
+
+    s3 = aws.client("s3")
+    bucket = f"hdp-e2e-{uuid.uuid4().hex[:8]}"
+    s3.create_bucket(Bucket=bucket)
+    try:
+        uri = f"s3://{bucket}/lake"
+        synthetic.generate(f"{uri}/landing", n_patients=60)
+        record = pipeline.run(uri)
+        assert record["status"] in ("succeeded", "succeeded_with_quality_alerts")
+        store = open_store(uri)
+        assert len(read_parquet(store, "gold/patient_features/data.parquet")) > 0
+        assert store.list("runs/", ".json") == [f"runs/{record['run_id']}.json"]
+        assert pipeline.run(uri)["steps"][0]["result"] == {"patients": 0, "encounters": 0, "observations": 0}
+    finally:
+        for page in s3.get_paginator("list_objects_v2").paginate(Bucket=bucket):
+            for obj in page.get("Contents", []):
+                s3.delete_object(Bucket=bucket, Key=obj["Key"])
+        s3.delete_bucket(Bucket=bucket)

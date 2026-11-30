@@ -2,15 +2,17 @@
 import hashlib
 import hmac
 import logging
-from pathlib import Path
 
 import pandas as pd
 
+from config.errors import DataError
 from config.settings import MIN_CELL_SIZE
+from config.storage import open_store, read_parquet, write_parquet
 from healthcare_models.schemas import DIABETES_ICD10_PREFIX, PII_COLUMNS
-from ingestion.batch import write_parquet
 
 log = logging.getLogger(__name__)
+
+GOLD_TABLES = {t: f"gold/{t}/data.parquet" for t in ("patient_features", "cohort_summary")}
 
 
 def pseudonymize(patient_id: str, key: bytes) -> str:
@@ -37,7 +39,7 @@ def patient_features(patients, encounters, diagnoses, observations, key: bytes, 
     f = f.drop(columns=["patient_id", "birth_date"])
     leaked = set(PII_COLUMNS) & set(f.columns)
     if leaked:
-        raise RuntimeError(f"Direct identifiers would leak into Gold: {sorted(leaked)}")
+        raise DataError(f"Direct identifiers would leak into Gold: {sorted(leaked)}")
     return f
 
 
@@ -55,12 +57,13 @@ def cohort_summary(features: pd.DataFrame) -> pd.DataFrame:
 
 
 def build(data_dir, key: bytes, as_of=None) -> dict[str, int]:
-    silver = Path(data_dir) / "silver"
-    t = {n: pd.read_parquet(silver / f"{n}.parquet") for n in ["patients", "encounters", "diagnoses", "observations"]}
+    store = open_store(data_dir)
+    t = {n: read_parquet(store, f"silver/{n}.parquet") for n in ["patients", "encounters", "diagnoses", "observations"]}
     features = patient_features(t["patients"], t["encounters"], t["diagnoses"], t["observations"], key, as_of)
     cohort = cohort_summary(features)
-    write_parquet(features, Path(data_dir) / "gold" / "patient_features.parquet")
-    write_parquet(cohort, Path(data_dir) / "gold" / "cohort_summary.parquet")
+    # one folder per table so Athena (Glue catalog) can point a table at each prefix
+    write_parquet(features, store, GOLD_TABLES["patient_features"])
+    write_parquet(cohort, store, GOLD_TABLES["cohort_summary"])
     result = {"patient_features_rows": len(features), "cohort_cells": len(cohort),
               "diabetes_cases": int(features["has_diabetes"].sum())}
     log.info("gold built", extra={"ctx": result})
