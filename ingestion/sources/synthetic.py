@@ -1,9 +1,11 @@
 """Synthetic EHR, hospital and lab extracts with deliberate defects. Development data only, no real patients."""
-from pathlib import Path
+import argparse
+import json
 
 import numpy as np
 import pandas as pd
 
+from config.storage import open_store
 from healthcare_models.schemas import SOURCE_FILES
 
 FIRST_NAMES = ["Aarav", "Priya", "Rahul", "Ananya", "Vikram", "Sneha", "Arjun", "Kavya", "John", "Maria"]
@@ -78,10 +80,24 @@ def generate(landing_dir, n_patients: int = 1000, seed: int = 42, as_of: str = "
     o.loc[bmi_rows, "value"] = "400"
     o = pd.concat([o, o.sample(frac=0.02, random_state=seed)], ignore_index=True)
 
-    out = Path(landing_dir) / f"batch_seed{seed}"
-    out.mkdir(parents=True, exist_ok=True)
-    paths = {t: out / f for t, f in SOURCE_FILES.items()}
-    p.to_csv(paths["patients"], index=False)
-    e.to_json(paths["encounters"], orient="records", indent=1)
-    o.to_csv(paths["observations"], index=False)
-    return {t: str(path) for t, path in paths.items()}
+    store, batch = open_store(landing_dir), f"batch_seed{seed}"
+    keys = {t: f"{batch}/{f}" for t, f in SOURCE_FILES.items()}
+    store.write_bytes(keys["patients"], p.to_csv(index=False).encode())
+    store.write_bytes(keys["encounters"], e.to_json(orient="records", indent=1).encode())
+    store.write_bytes(keys["observations"], o.to_csv(index=False).encode())
+    # marker written last: on AWS, the landing event rule triggers the pipeline only on */_SUCCESS
+    store.write_bytes(f"{batch}/_SUCCESS", b"")
+    return {t: f"{store.uri}/{k}" for t, k in keys.items()}
+
+
+def main(argv=None) -> None:
+    parser = argparse.ArgumentParser(description="Write a synthetic source batch to a landing folder or s3:// prefix")
+    parser.add_argument("--out", required=True, help="landing location, e.g. data/landing or s3://BUCKET/landing")
+    parser.add_argument("--patients", type=int, default=1000)
+    parser.add_argument("--seed", type=int, default=42)
+    args = parser.parse_args(argv)
+    print(json.dumps(generate(args.out, args.patients, args.seed), indent=1))
+
+
+if __name__ == "__main__":
+    main()

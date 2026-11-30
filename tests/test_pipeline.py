@@ -15,7 +15,7 @@ def test_end_to_end_run(tmp_path):
     assert record["status"] == "succeeded"
     assert [s["step"] for s in record["steps"]] == ["generate", "bronze", "silver", "gold"]
 
-    features = pd.read_parquet(tmp_path / "gold" / "patient_features.parquet")
+    features = pd.read_parquet(tmp_path / "gold" / "patient_features" / "data.parquet")
     assert 0 < len(features) <= 200
     assert features["pseudo_id"].is_unique
     assert not set(PII_COLUMNS) & set(features.columns)

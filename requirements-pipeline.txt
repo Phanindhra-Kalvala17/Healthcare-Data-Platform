@@ -1,0 +1,4 @@
+# Runtime dependencies of the pipeline only (used by the Lambda image, Dockerfile.lambda)
+pandas==3.0.6
+pyarrow==26.0.0
+boto3==1.43.115

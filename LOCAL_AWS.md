@@ -33,6 +33,16 @@ The smoke test uses `AWS_ENDPOINT_URL`, or `http://localhost:4566` if unset. It 
 
 To point your own code or the pipeline at MiniStack, set `AWS_ENDPOINT_URL=http://localhost:4566` in your shell or `.env`.
 
+Run the whole pipeline on emulated S3 (the same code path as the Lambda on AWS):
+
+```powershell
+$env:AWS_ENDPOINT_URL = "http://localhost:4566"
+aws --endpoint-url $env:AWS_ENDPOINT_URL s3 mb s3://hdp-local
+python -m orchestration.pipeline --generate 1000 --data-dir s3://hdp-local
+```
+
+`python -m pytest -m aws_local` includes `test_full_pipeline_on_s3`, which does this in a throwaway bucket.
+
 ## Known limits
 
 **Verified here:**

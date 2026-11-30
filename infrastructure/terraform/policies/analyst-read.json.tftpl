@@ -1,0 +1,63 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ListSharedZones",
+      "Effect": "Allow",
+      "Action": "s3:ListBucket",
+      "Resource": "${bucket_arn}",
+      "Condition": { "StringLike": { "s3:prefix": ["gold/*", "runs/*", "reports/*", "athena-results/*"] } }
+    },
+    {
+      "Sid": "ReadSharedZones",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": [
+        "${bucket_arn}/gold/*",
+        "${bucket_arn}/runs/*",
+        "${bucket_arn}/reports/*",
+        "${bucket_arn}/alerts.jsonl"
+      ]
+    },
+    {
+      "Sid": "AthenaQueryResults",
+      "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:PutObject", "s3:AbortMultipartUpload"],
+      "Resource": "${bucket_arn}/athena-results/*"
+    },
+    {
+      "Sid": "AthenaBucketLocation",
+      "Effect": "Allow",
+      "Action": "s3:GetBucketLocation",
+      "Resource": "${bucket_arn}"
+    },
+    {
+      "Sid": "UseLakeKey",
+      "Effect": "Allow",
+      "Action": ["kms:Decrypt", "kms:GenerateDataKey"],
+      "Resource": "${kms_key_arn}"
+    },
+    {
+      "Sid": "QueryInWorkgroup",
+      "Effect": "Allow",
+      "Action": [
+        "athena:StartQueryExecution",
+        "athena:StopQueryExecution",
+        "athena:GetQueryExecution",
+        "athena:GetQueryResults",
+        "athena:GetWorkGroup"
+      ],
+      "Resource": "${workgroup_arn}"
+    },
+    {
+      "Sid": "ReadGoldCatalog",
+      "Effect": "Allow",
+      "Action": ["glue:GetDatabase", "glue:GetTable", "glue:GetTables", "glue:GetPartitions"],
+      "Resource": [
+        "arn:aws:glue:${region}:${account_id}:catalog",
+        "arn:aws:glue:${region}:${account_id}:database/${glue_database}",
+        "arn:aws:glue:${region}:${account_id}:table/${glue_database}/*"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "DenyInsecureTransport",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": "s3:*",
+      "Resource": ["${audit_bucket_arn}", "${audit_bucket_arn}/*"],
+      "Condition": { "Bool": { "aws:SecureTransport": "false" } }
+    },
+    {
+      "Sid": "S3ServerAccessLogsFromLake",
+      "Effect": "Allow",
+      "Principal": { "Service": "logging.s3.amazonaws.com" },
+      "Action": "s3:PutObject",
+      "Resource": "${audit_bucket_arn}/s3-access/*",
+      "Condition": {
+        "ArnLike": { "aws:SourceArn": "${lake_bucket_arn}" },
+        "StringEquals": { "aws:SourceAccount": "${account_id}" }
+      }
+    },
+    {
+      "Sid": "CloudTrailAclCheck",
+      "Effect": "Allow",
+      "Principal": { "Service": "cloudtrail.amazonaws.com" },
+      "Action": "s3:GetBucketAcl",
+      "Resource": "${audit_bucket_arn}",
+      "Condition": { "StringEquals": { "aws:SourceArn": "${trail_arn}" } }
+    },
+    {
+      "Sid": "CloudTrailWrite",
+      "Effect": "Allow",
+      "Principal": { "Service": "cloudtrail.amazonaws.com" },
+      "Action": "s3:PutObject",
+      "Resource": "${audit_bucket_arn}/cloudtrail/AWSLogs/${account_id}/*",
+      "Condition": { "StringEquals": { "aws:SourceArn": "${trail_arn}", "s3:x-amz-acl": "bucket-owner-full-control" } }
+    }
+  ]
+}
