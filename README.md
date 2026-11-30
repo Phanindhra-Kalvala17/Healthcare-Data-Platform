@@ -16,6 +16,21 @@ Design decisions and data model: [docs/architecture.md](docs/architecture.md) ·
 
 ## AWS architecture
 
+![Healthcare Data Platform: AWS architecture and CI/CD](docs/images/aws-architecture.svg)
+
+**How to read it, top to bottom:**
+
+1. **CI/CD.** Every push and pull request runs GitHub Actions: the tests, Terraform checks for the AWS and GCP stacks, and a Docker build. Deploying is a deliberate manual step for now (push the Lambda image to ECR, then `terraform apply`). Automated CD through a GitHub OIDC role is the planned next step (dashed).
+2. **Trigger.** A source system uploads a batch to `landing/` and writes a `_SUCCESS` marker. EventBridge sees it (or the daily schedule fires) and invokes the Lambda.
+3. **Process.** The Lambda runs the same pandas pipeline as locally: Bronze → Silver → Gold in the S3 lake, with bad rows sent to `quarantine/`. It reads the pseudonymization key from Secrets Manager and the quality threshold from SSM. It sends alerts to SNS, and CloudWatch alarms on crashes.
+4. **Consume.** Analysts only reach Gold: through Athena, or through the dashboard, which shows aggregates only.
+5. **Security and audit.** These controls run underneath everything: one rotating KMS key, least-privilege IAM checked by Access Analyzer, and CloudTrail writing to an audit bucket kept for 6 years.
+
+> **In 30 seconds:** an event-driven, serverless pipeline on AWS (S3 + EventBridge + Lambda) that turns messy hospital extracts into pseudonymized, analysis-ready data. It is encrypted with KMS end to end, uses least-privilege IAM, is fully audited with CloudTrail, defined entirely in Terraform and checked by CI on every change.
+
+<details>
+<summary>Text version of the diagram (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     SRC["Source systems<br/>EHR · HMS · LIS"] -->|"upload batch +<br/>_SUCCESS marker"| LAND
@@ -35,6 +50,8 @@ flowchart LR
     GO & RUNS --> DASH["Streamlit dashboard<br/>(local, your SSO login)"]
     CT["CloudTrail<br/>S3 data events"] --> AUD[("Audit bucket<br/>6-year retention")]
 ```
+
+</details>
 
 | Component | Service | Why |
 |---|---|---|
